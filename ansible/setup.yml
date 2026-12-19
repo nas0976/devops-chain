@@ -1,0 +1,27 @@
+---
+- name: Configurer la VM Debian pour la chaîne DevOps
+  hosts: lab
+  become: true
+
+  tasks:
+    - name: Installer les outils de base (curl, ca-certificates, git)
+      ansible.builtin.apt:
+        name:
+          - curl
+          - ca-certificates
+          - git
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: S'assurer que le service Docker est démarré et activé
+      ansible.builtin.service:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: S'assurer que naruto appartient au groupe docker
+      ansible.builtin.user:
+        name: naruto
+        groups: docker
+        append: true
